@@ -32,6 +32,7 @@ lemma newPrimeTable :
   intro p hp
   simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
   rcases hp with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  all_goals norm_num
 
 lemma totient_mul_of_primeFactors_subset (a k : Nat) (ha : Ne a 0) (hk : Ne k 0)
     (h : Finset.Subset (Nat.primeFactors a) (Nat.primeFactors k)) :
@@ -124,7 +125,7 @@ lemma proveH1 : H1 := by
       | intro hpn hp2 =>
         exact switch_of_new_prime n p hn hd hp hpn hp2
 
-theorem main : H1 -> H2 -> OMA.R_oeis_a074987_R1_H2_R1.H2 := by
+theorem main : H1 \u2192 H2 \u2192 OMA.R_oeis_a074987_R1_H2_R1.H2 := by
   intro h1 h2 n hn hd h8 hold
   by_cases hall :
       (forall p, List.Mem p ([337, 379, 433, 449, 487, 577, 673, 757, 769, 883] : List Nat) ->
